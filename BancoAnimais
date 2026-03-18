@@ -1,0 +1,69 @@
+CREATE DATABASE animais;
+
+USE animais;
+
+CREATE TABLE cnidarios (
+	id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	nome TEXT NOT NULL,
+	tipo TEXT,
+	habitat TEXT,
+	tamanho FLOAT,
+	veneno BOOL
+);
+
+INSERT INTO cnidarios (nome, tipo, habitat, tamanho, veneno)
+VALUES ('Caravela portuguesa', 'Água-viva', 'Oceano', 50, True),
+	('Água-viva comum', 'Água-viva', 'Oceano', 30, 1),
+	('Anêmona-do-mar', 'Anêmona', 'Recifes', 15, 0),
+	('Coral cérebro', 'Coral', 'Recifes', 100, 1),
+	('Hidra', 'Hidra', 'água doce', 1, 1),
+	('Coral de fogo', 'Coral', 'Recifes', 40, 0),
+	('Água-viva gigante', 'Água-viva', 'Mar profundo', 200, 1);
+
+ALTER TABLE cnidarios 
+MODIFY COLUMN veneno TINYINT;
+
+SELECT * FROM cnidarios where veneno = 1;
+
+SELECT nome, tamanho AS 'tamanho em cm'  FROM cnidarios;
+
+SELECT * FROM cnidarios WHERE habitat = 'Recifes';
+
+SELECT * FROM cnidarios WHERE tamanho > 30;
+
+SELECT tipo FROM cnidarios
+GROUP BY tipo;
+
+SELECT tipo, AVG(tamanho) as media FROM cnidarios
+GROUP BY tipo;
+
+SELECT tipo, MAX(tamanho) AS maximo FROM cnidarios
+GROUP BY tipo;
+
+SELECT tipo, MIN(tamanho) AS minimo FROM cnidarios
+GROUP BY tipo;
+
+SELECT * FROM CNIDARIOS
+ORDER BY tamanho ASC;
+
+SELECT * FROM CNIDARIOS
+ORDER BY tamanho DESC;
+
+SELECT tipo, AVG(tamanho) AS media FROM cnidarios
+GROUP BY tipo 
+HAVING media > 50;
+
+SELECT tipo, COUNT(veneno) FROM cnidarios 
+GROUP BY tipo;
+
+SELECT habitat, COUNT(*) AS quantidade
+FROM cnidarios
+GROUP BY habitat
+HAVING quantidade > 1;
+
+CREATE VIEW virtualCnidarios AS
+SELECT tipo, COUNT(*) AS quantidade, AVG(tamanho) AS media 
+FROM cnidários
+GROUP BY tipo;
+
+SELECT * FROM virtualCnidarios;
